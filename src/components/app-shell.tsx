@@ -39,6 +39,7 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
+import { Logo } from "./logo";
 
 const navItems = [
   { href: "/", label: "Chats", icon: MessageSquare },
@@ -74,53 +75,55 @@ function AppSidebar() {
       collapsible="icon"
       className="hidden border-r border-sidebar-border bg-sidebar md:flex"
     >
-      <SidebarHeader className="h-16" />
+      <SidebarHeader className="h-16 flex items-center justify-between p-2">
+         <div className="group-data-[collapsible=icon]:hidden">
+            <Logo />
+         </div>
+          <Dialog>
+            <DialogTrigger asChild>
+                <Button variant="ghost" className="h-10 w-10 rounded-full p-0">
+                <Avatar className="h-10 w-10">
+                    <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
+                    <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+                </Avatar>
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-xs">
+                <DialogHeader className="items-center text-center">
+                <div className="rounded-lg bg-white p-4">
+                    <QrCode className="h-40 w-40" />
+                </div>
+                <DialogTitle className="mt-4 text-2xl font-bold">
+                    {currentUser.name}
+                </DialogTitle>
+                <DialogDescription>
+                    {currentUser.status}
+                </DialogDescription>
+                </DialogHeader>
+                <p className="text-center text-sm text-muted-foreground">
+                Scan this code to add me on SonicChat.
+                </p>
+            </DialogContent>
+            </Dialog>
+      </SidebarHeader>
       <SidebarContent className="p-2">
         <SidebarMenu>
           {navItems.map((item) => (
             <SidebarMenuItem key={item.label}>
-              <Link href={item.href}>
-                <SidebarMenuButton
-                  isActive={pathname === item.href}
-                  tooltip={item.label}
-                  size="lg"
-                >
-                    <item.icon />
-                    <span>{item.label}</span>
-                </SidebarMenuButton>
-              </Link>
+                <Link href={item.href} className="w-full">
+                    <SidebarMenuButton
+                    isActive={pathname === item.href}
+                    tooltip={item.label}
+                    size="lg"
+                    >
+                        <item.icon />
+                        <span>{item.label}</span>
+                    </SidebarMenuButton>
+                </Link>
             </SidebarMenuItem>
           ))}
         </SidebarMenu>
       </SidebarContent>
-      <div className="mt-auto flex justify-center p-4">
-        <Dialog>
-          <DialogTrigger asChild>
-            <Button variant="ghost" className="h-10 w-10 rounded-full p-0">
-              <Avatar className="h-10 w-10">
-                <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
-                <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
-              </Avatar>
-            </Button>
-          </DialogTrigger>
-          <DialogContent className="max-w-xs">
-            <DialogHeader className="items-center text-center">
-              <div className="rounded-lg bg-white p-4">
-                 <QrCode className="h-40 w-40" />
-              </div>
-              <DialogTitle className="mt-4 text-2xl font-bold">
-                {currentUser.name}
-              </DialogTitle>
-              <DialogDescription>
-                {currentUser.status}
-              </DialogDescription>
-            </DialogHeader>
-            <p className="text-center text-sm text-muted-foreground">
-              Scan this code to add me on SonicChat.
-            </p>
-          </DialogContent>
-        </Dialog>
-      </div>
     </Sidebar>
   );
 }
