@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/custom-wallpaper-generation.ts';
+import '@/ai/flows/ai-support-query-resolution.ts';
+import '@/ai/flows/voice-to-text-transcription.ts';

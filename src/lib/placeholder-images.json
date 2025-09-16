@@ -1,3 +1,71 @@
+
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "user-avatar-1",
+      "description": "Avatar for current user",
+      "imageUrl": "https://picsum.photos/seed/avatar1/100/100",
+      "imageHint": "man portrait"
+    },
+    {
+      "id": "user-avatar-2",
+      "description": "Avatar for Aarav Sharma",
+      "imageUrl": "https://picsum.photos/seed/avatar2/100/100",
+      "imageHint": "man smiling"
+    },
+    {
+      "id": "user-avatar-3",
+      "description": "Avatar for Priya Patel",
+      "imageUrl": "https://picsum.photos/seed/avatar3/100/100",
+      "imageHint": "woman portrait"
+    },
+    {
+      "id": "user-avatar-4",
+      "description": "Avatar for Rohan Gupta",
+      "imageUrl": "https://picsum.photos/seed/avatar4/100/100",
+      "imageHint": "man glasses"
+    },
+    {
+      "id": "user-avatar-5",
+      "description": "Avatar for Sanya Singh",
+      "imageUrl": "https://picsum.photos/seed/avatar5/100/100",
+      "imageHint": "woman smiling"
+    },
+    {
+      "id": "group-avatar-1",
+      "description": "Avatar for Mumbai Foodies group",
+      "imageUrl": "https://picsum.photos/seed/group1/100/100",
+      "imageHint": "food variety"
+    },
+    {
+      "id": "group-avatar-2",
+      "description": "Avatar for Cricket Fans Club group",
+      "imageUrl": "https://picsum.photos/seed/group2/100/100",
+      "imageHint": "cricket stadium"
+    },
+    {
+      "id": "story-image-1",
+      "description": "Story image from Aarav",
+      "imageUrl": "https://picsum.photos/seed/story1/1080/1920",
+      "imageHint": "mountain landscape"
+    },
+    {
+      "id": "story-image-2",
+      "description": "Story image from Rohan",
+      "imageUrl": "https://picsum.photos/seed/story2/1080/1920",
+      "imageHint": "city skyline"
+    },
+    {
+      "id": "story-image-3",
+      "description": "Story image from Sanya",
+      "imageUrl": "https://picsum.photos/seed/story3/1080/1920",
+      "imageHint": "beach sunset"
+    },
+    {
+      "id": "wallpaper-preview",
+      "description": "Default wallpaper for preview",
+      "imageUrl": "https://picsum.photos/seed/wallpaper/800/1200",
+      "imageHint": "abstract pattern"
+    }
+  ]
 }
