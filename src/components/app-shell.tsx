@@ -8,11 +8,9 @@ import { usePathname } from "next/navigation";
 import {
   BotMessageSquare,
   Cog,
-  Compass,
   MessageSquare,
   Mountain,
   QrCode,
-  Users,
   Wallet,
 } from "lucide-react";
 
@@ -25,8 +23,6 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarProvider,
-  SidebarInset,
-  useSidebar,
 } from "@/components/ui/sidebar";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { users } from "@/lib/data";
@@ -44,11 +40,18 @@ import {
 const navItems = [
   { href: "/", label: "Chats", icon: MessageSquare },
   { href: "/stories", label: "Stories", icon: Mountain },
-  { href: "/discover", label: "Discover", icon: Compass },
   { href: "/payments", label: "Payments", icon: Wallet },
   { href: "/support", label: "Support", icon: BotMessageSquare },
   { href: "/settings", label: "Settings", icon: Cog },
 ];
+
+const mainNavItems = [
+  { href: "/", label: "Chats", icon: MessageSquare },
+  { href: "/stories", label: "Stories", icon: Mountain },
+  { href: "/payments", label: "Payments", icon: Wallet },
+  { href: "/settings", label: "Settings", icon: Cog },
+];
+
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const isMobile = useIsMobile();
@@ -127,7 +130,6 @@ function AppSidebar() {
 
 function BottomNav() {
   const pathname = usePathname();
-  const mainNavItems = navItems.slice(0, 4);
 
   return (
     <div className="fixed bottom-0 left-0 right-0 z-50 border-t bg-background/95 backdrop-blur-sm">
@@ -138,7 +140,7 @@ function BottomNav() {
             href={item.href}
             className={cn(
               "flex flex-col items-center gap-1 rounded-md p-2 text-xs font-medium transition-colors",
-              pathname === item.href
+              (pathname === item.href || (item.href === '/' && pathname.startsWith('/chats')))
                 ? "text-accent-foreground"
                 : "text-muted-foreground hover:text-foreground"
             )}
