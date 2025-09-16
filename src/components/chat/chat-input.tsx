@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from "react";
@@ -29,7 +30,7 @@ const MOCK_VOICE_NOTE_DATA_URI = "data:audio/webm;base64,GkXfo59ChoEBQveBAULygQR
 export function ChatInput() {
   const [message, setMessage] = useState("");
   const [isRecording, setIsRecording] = useState(false);
-  const [language, setLanguage] = useState("Hindi");
+  const [language, setLanguage] = useState("English");
   const { toast } = useToast();
 
   const [stickerPrompt, setStickerPrompt] = useState("A happy cat dancing");
@@ -160,10 +161,17 @@ export function ChatInput() {
                         </SelectValue>
                     </SelectTrigger>
                     <SelectContent align="end">
+                        <SelectItem value="English">English</SelectItem>
                         <SelectItem value="Hindi">Hindi</SelectItem>
                         <SelectItem value="Bengali">Bengali</SelectItem>
                         <SelectItem value="Tamil">Tamil</SelectItem>
                         <SelectItem value="Telugu">Telugu</SelectItem>
+                        <SelectItem value="Marathi">Marathi</SelectItem>
+                        <SelectItem value="Gujarati">Gujarati</SelectItem>
+                        <SelectItem value="Kannada">Kannada</SelectItem>
+                        <SelectItem value="Malayalam">Malayalam</SelectItem>
+                        <SelectItem value="Punjabi">Punjabi</SelectItem>
+                        <SelectItem value="Urdu">Urdu</SelectItem>
                     </SelectContent>
                 </Select>
             </div>
