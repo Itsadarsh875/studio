@@ -111,7 +111,7 @@ export function DiscoverMap({ apiKey }: { apiKey: string }) {
             <div className="relative mx-auto max-w-md">
                 <Input
                     type="search"
-                    placeholder="Search for mini-apps near you..."
+                    placeholder="Search for places near you..."
                     className="w-full rounded-full border-2 border-border bg-background/80 py-6 pl-12 shadow-lg backdrop-blur-sm"
                     value={searchQuery}
                     onChange={(e) => {
