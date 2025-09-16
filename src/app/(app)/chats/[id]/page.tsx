@@ -23,7 +23,7 @@ export default function ChatPage({ params }: { params: { id: string } }) {
   return (
     <div className="flex h-screen flex-col bg-card">
       <header className="flex h-16 shrink-0 items-center gap-4 border-b bg-background px-4">
-        <Link href="/" className="md:hidden">
+        <Link href="/">
             <Button variant="ghost" size="icon">
                 <ArrowLeft className="h-5 w-5" />
             </Button>

@@ -74,7 +74,7 @@ export default function SupportPage() {
   return (
     <div className="flex h-full flex-col">
        <header className="flex h-16 shrink-0 items-center border-b px-4 md:px-6 gap-2">
-        <Link href="/settings" className="md:hidden">
+        <Link href="/settings">
             <Button variant="ghost" size="icon">
                 <ArrowLeft className="h-5 w-5" />
             </Button>
