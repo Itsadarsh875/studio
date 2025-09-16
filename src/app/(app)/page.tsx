@@ -12,6 +12,7 @@ import { HiddenChats } from "@/components/chat/hidden-chats";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Logo } from "@/components/logo";
 
 export default function ChatsPage() {
   const pinnedChats = chats.filter((c) => c.isPinned && !c.isArchived && !c.isHidden);
@@ -22,7 +23,7 @@ export default function ChatsPage() {
   return (
     <div className="flex h-full flex-col">
       <header className="flex h-16 shrink-0 items-center justify-between border-b px-6">
-        <h1 className="font-headline text-2xl font-semibold text-primary">Chats</h1>
+        <Logo />
         <Button variant="ghost" size="icon">
             <MessageSquarePlus className="h-6 w-6" />
         </Button>
