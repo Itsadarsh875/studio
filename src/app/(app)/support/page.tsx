@@ -16,41 +16,22 @@ type SupportMessage = {
   text: string;
 };
 
-const rootNames = ["Aarav", "Anya", "Daksh", "Kiran", "Nila", "Pranav", "Ved", "Zia"];
-const suffixes = ["Sahay", "Mitra", "Bodhi", "Disha", "Sarthi"];
-
-function generateIdentifier(length = 6) {
-  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-  let result = "";
-  for (let i = 0; i < length; i++) {
-    result += chars.charAt(Math.floor(Math.random() * chars.length));
-  }
-  return result;
-}
-
 export default function SupportPage() {
   const [messages, setMessages] = useState<SupportMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
-  const [aiName, setAiName] = useState("AI Support");
+  const [aiName, setAiName] = useState("Kiran");
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // This runs only on the client, after hydration
-    const root = rootNames[Math.floor(Math.random() * rootNames.length)];
-    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
-    const identifier = generateIdentifier();
-    const generatedName = `${root} ${suffix} ${identifier}`;
-    setAiName(generatedName);
-
     setMessages([
       {
         sender: "ai",
-        text: `Hello! My name is ${generatedName}. I am the SonicChat AI assistant. How can I help you today?`,
+        text: `Hello! My name is ${aiName}. I am the SonicChat AI assistant. How can I help you today?`,
       },
     ]);
-  }, []);
+  }, [aiName]);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
