@@ -18,7 +18,7 @@ const settingsItems = [
   {
     icon: Palette,
     title: "Theme & Wallpaper",
-    description: "Customize the look with AI",
+    description: "Customize the look of your app with AI",
     href: "/settings/theme",
   },
   {
@@ -36,7 +36,7 @@ const settingsItems = [
   {
     icon: HelpCircle,
     title: "Help & Support",
-    description: "Get help and contact support",
+    description: "Chat with our AI assistant, Kiran, for help",
     href: "/support",
   },
 ];
