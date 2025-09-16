@@ -2,6 +2,10 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { Toaster } from '@/components/ui/toaster';
 
+// Import Leaflet's CSS
+import 'leaflet/dist/leaflet.css';
+
+
 export const metadata: Metadata = {
   title: 'SonicChat',
   description: 'A modern chat application',
