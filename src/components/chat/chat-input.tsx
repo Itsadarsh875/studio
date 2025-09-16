@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Paperclip, Mic, Send, Smile, Languages } from "lucide-react";
+import { Paperclip, Mic, Send, Smile, Languages, Wand2 } from "lucide-react";
 import {
   Select,
   SelectContent,
@@ -11,8 +12,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/components/ui/popover";
 import { useToast } from "@/hooks/use-toast";
 import { transcribeVoiceNote } from "@/ai/flows/voice-to-text-transcription";
+import { generateSticker } from "@/ai/flows/sticker-generation";
+import { Skeleton } from "../ui/skeleton";
 
 // A mock base64 encoded audio file for demonstration purposes.
 const MOCK_VOICE_NOTE_DATA_URI = "data:audio/webm;base64,GkXfo59ChoEBQveBAULygQRC84EIQoKEd2VibUKHgQJChYECGFOAZwEAAAAAAAA1gQAWAAAAAAA8A/n7//+0c2RvebUKHgoFdmJveEABAAAAAAAA3CQAAAAA/+kYf/6/+//u3dma3gQAACgAQABALP///+2c2RvebUKHgoFdmJveEABAAAAAAAA3CQAAAAA/+kYf/6/+//u3dma3gQAACgAQABALP///+zcwZGlveEAAACgAQAAAAA4AAAAAAC2c2RvebUKHgoFdmJveEABAAAAAAAA3CQAAAAA/+kYf/6/+//u3dma3gQAACgAQABALP///+zcwZGlveEAAACgAQAAAAA4AAAAAAC4=";
@@ -23,6 +31,10 @@ export function ChatInput() {
   const [isRecording, setIsRecording] = useState(false);
   const [language, setLanguage] = useState("Hindi");
   const { toast } = useToast();
+
+  const [stickerPrompt, setStickerPrompt] = useState("A happy cat dancing");
+  const [generatedSticker, setGeneratedSticker] = useState<string | null>(null);
+  const [isGeneratingSticker, setIsGeneratingSticker] = useState(false);
 
   const handleMicClick = async () => {
     if(isRecording) {
@@ -36,7 +48,6 @@ export function ChatInput() {
     });
 
     try {
-      // Simulate a delay for the recording and transcription process
       await new Promise(resolve => setTimeout(resolve, 2000));
       
       const result = await transcribeVoiceNote({
@@ -44,7 +55,6 @@ export function ChatInput() {
         language,
       });
       
-      // In a real app, you might get a more varied response. We'll use a mock one.
       const mockTranscription = "नमस्ते! आप कैसे हैं?";
       setMessage(mockTranscription);
       toast({
@@ -64,14 +74,68 @@ export function ChatInput() {
     }
   };
 
+  const handleStickerGenerate = async () => {
+      if (!stickerPrompt) {
+          toast({ variant: "destructive", title: "Prompt is empty" });
+          return;
+      }
+      setIsGeneratingSticker(true);
+      setGeneratedSticker(null);
+      try {
+          const result = await generateSticker({ prompt: stickerPrompt });
+          setGeneratedSticker(result.stickerDataUri);
+      } catch (error) {
+          console.error("Sticker generation failed:", error);
+          toast({ variant: "destructive", title: "Sticker Generation Failed" });
+      } finally {
+          setIsGeneratingSticker(false);
+      }
+  }
+
 
   return (
     <footer className="shrink-0 border-t bg-background p-2 md:p-4">
       <div className="relative mx-auto max-w-4xl">
         <div className="flex items-center gap-2">
-            <Button variant="ghost" size="icon">
-                <Smile className="h-5 w-5" />
-            </Button>
+            <Popover>
+                <PopoverTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                        <Smile className="h-5 w-5" />
+                    </Button>
+                </PopoverTrigger>
+                <PopoverContent className="w-80">
+                    <div className="grid gap-4">
+                        <div className="space-y-2">
+                            <h4 className="font-medium leading-none flex items-center gap-2"><Wand2 className="h-4 w-4"/> AI Sticker Generator</h4>
+                            <p className="text-sm text-muted-foreground">
+                                Describe a sticker and let AI create it for you.
+                            </p>
+                        </div>
+                        <div className="grid gap-2">
+                            <Input 
+                                id="sticker-prompt" 
+                                placeholder="e.g., A dog riding a skateboard" 
+                                value={stickerPrompt}
+                                onChange={(e) => setStickerPrompt(e.target.value)}
+                            />
+                            <Button onClick={handleStickerGenerate} disabled={isGeneratingSticker}>
+                                {isGeneratingSticker ? 'Generating...' : 'Generate'}
+                            </Button>
+                        </div>
+                         {isGeneratingSticker && (
+                            <div className="aspect-square w-full flex items-center justify-center">
+                                <Skeleton className="h-32 w-32 rounded-lg" />
+                            </div>
+                        )}
+                        {generatedSticker && (
+                            <div className="relative aspect-square w-full">
+                                <Image src={generatedSticker} alt="Generated Sticker" layout="fill" objectFit="contain" />
+                            </div>
+                        )}
+                    </div>
+                </PopoverContent>
+            </Popover>
+
             <Button variant="ghost" size="icon">
                 <Paperclip className="h-5 w-5" />
             </Button>
@@ -83,7 +147,6 @@ export function ChatInput() {
                 onChange={(e) => setMessage(e.target.value)}
                 onKeyDown={(e) => {
                     if (e.key === 'Enter' && message.trim()) {
-                        // Handle send message logic here
                         console.log('Sending message:', message);
                         setMessage('');
                     }
