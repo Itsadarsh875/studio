@@ -109,8 +109,8 @@ export default function DiscoverPage() {
       <div className="relative flex-1">
         <div className="absolute inset-0">
           <DiscoverMap
-            viewState={viewState}
-            onViewStateChange={setViewState}
+            center={[viewState.latitude, viewState.longitude]}
+            zoom={viewState.zoom}
             selectedPlace={selectedPlace}
           />
         </div>

@@ -7,7 +7,8 @@ import {
   Popup,
   useMap,
 } from "react-leaflet";
-import type { Map as LeafletMap } from "leaflet";
+import type { LatLngExpression } from "leaflet";
+import { useEffect } from "react";
 
 type MapboxFeature = {
   id: string;
@@ -16,15 +17,9 @@ type MapboxFeature = {
   text: string;
 };
 
-type ViewState = {
-  longitude: number;
-  latitude: number;
-  zoom: number;
-};
-
 interface DiscoverMapProps {
-  viewState: ViewState;
-  onViewStateChange: (viewState: ViewState) => void;
+  center: LatLngExpression;
+  zoom: number;
   selectedPlace: MapboxFeature | null;
 }
 
@@ -33,41 +28,27 @@ function MapUpdater({
   center,
   zoom,
 }: {
-  center: [number, number];
+  center: LatLngExpression;
   zoom: number;
 }) {
   const map = useMap();
-  map.setView(center, zoom);
+  useEffect(() => {
+    map.setView(center, zoom);
+  }, [center, zoom, map]);
   return null;
 }
 
 export default function DiscoverMap({
-  viewState,
-  onViewStateChange,
+  center,
+  zoom,
   selectedPlace,
 }: DiscoverMapProps) {
-  const handleMapMove = (event: { target: LeafletMap }) => {
-    const map = event.target;
-    const newCenter = map.getCenter();
-    onViewStateChange({
-      latitude: newCenter.lat,
-      longitude: newCenter.lng,
-      zoom: map.getZoom(),
-    });
-  };
-
-  const mapCenter: [number, number] = [
-    viewState.latitude,
-    viewState.longitude,
-  ];
-
   return (
     <MapContainer
-      center={mapCenter}
-      zoom={viewState.zoom}
+      center={center}
+      zoom={zoom}
       scrollWheelZoom={true}
       className="h-full w-full"
-      onMove={handleMapMove}
       zoomControl={false}
     >
       <TileLayer
@@ -75,18 +56,13 @@ export default function DiscoverMap({
         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
       />
       {selectedPlace && (
-        <>
-          <Marker
-            position={[selectedPlace.center[1], selectedPlace.center[0]]}
-          >
-            <Popup>{selectedPlace.place_name}</Popup>
-          </Marker>
-          <MapUpdater
-            center={[selectedPlace.center[1], selectedPlace.center[0]]}
-            zoom={viewState.zoom}
-          />
-        </>
+        <Marker
+          position={[selectedPlace.center[1], selectedPlace.center[0]]}
+        >
+          <Popup>{selectedPlace.place_name}</Popup>
+        </Marker>
       )}
+      <MapUpdater center={center} zoom={zoom} />
     </MapContainer>
   );
 }
