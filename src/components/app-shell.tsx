@@ -39,7 +39,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "./ui/dialog";
-import { Logo } from "./logo";
 
 const navItems = [
   { href: "/", label: "Chats", icon: MessageSquare },
@@ -75,10 +74,7 @@ function AppSidebar() {
       collapsible="icon"
       className="hidden border-r border-sidebar-border bg-sidebar md:flex"
     >
-      <SidebarHeader className="h-16 flex items-center justify-between p-2">
-         <div className="group-data-[collapsible=icon]:hidden">
-            <Logo />
-         </div>
+      <SidebarHeader className="h-16 flex items-center justify-start p-2">
           <Dialog>
             <DialogTrigger asChild>
                 <Button variant="ghost" className="h-10 w-10 rounded-full p-0">
