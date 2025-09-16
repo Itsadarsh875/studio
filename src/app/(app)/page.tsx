@@ -7,10 +7,11 @@ import { chats, getUserById } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Lock, Archive } from "lucide-react";
+import { Lock, Archive, Search } from "lucide-react";
 import { HiddenChats } from "@/components/chat/hidden-chats";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 
 export default function ChatsPage() {
   const pinnedChats = chats.filter((c) => c.isPinned && !c.isArchived && !c.isHidden);
@@ -23,6 +24,18 @@ export default function ChatsPage() {
       <header className="flex h-16 shrink-0 items-center border-b px-6">
         <h1 className="font-headline text-2xl font-semibold text-primary">Chats</h1>
       </header>
+
+      <div className="border-b p-4">
+        <div className="relative">
+          <Input
+            type="search"
+            placeholder="Search or start a new chat"
+            className="w-full rounded-full bg-secondary pl-10"
+          />
+          <Search className="absolute left-3 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
+        </div>
+      </div>
+
       <ScrollArea className="flex-1">
         <div className="p-4 md:p-6">
           <div className="space-y-4">
