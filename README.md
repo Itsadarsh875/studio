@@ -8,4 +8,4 @@ To get started, take a look at src/app/page.tsx.
 
 You can find the source code for this project on GitHub. Please replace the placeholder URL with your actual repository link.
 
-[https://github.com/your-username/your-repository](https://github.com/your-username/your-repository)
+[https://github.com/Itsadarsh875/SonicChat](https://github.com/Itsadarsh875/SonicChat)
