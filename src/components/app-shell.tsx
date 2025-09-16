@@ -76,6 +76,27 @@ function AppSidebar() {
     >
       <SidebarHeader className="h-16 flex items-center justify-between p-2">
         <Dialog>
+             <DialogTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <QrCode />
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="max-w-xs">
+                <DialogHeader className="items-center text-center">
+                 <div className="rounded-lg bg-white p-4">
+                    <QrCode className="h-40 w-40" />
+                </div>
+                <DialogTitle className="mt-4 text-2xl font-bold">
+                    Scan to Pay or Connect
+                </DialogTitle>
+                <DialogDescription>
+                    Point your camera at a QR code to quickly send money or add a new friend.
+                </DialogDescription>
+                </DialogHeader>
+                <Button className="mt-4 w-full">Open Camera</Button>
+            </DialogContent>
+        </Dialog>
+        <Dialog>
             <DialogTrigger asChild>
                 <Button variant="ghost" className="h-10 w-10 rounded-full p-0">
                 <Avatar className="h-10 w-10">
@@ -99,27 +120,6 @@ function AppSidebar() {
                 <p className="text-center text-sm text-muted-foreground">
                 Scan this code to add me on SonicChat.
                 </p>
-            </DialogContent>
-        </Dialog>
-        <Dialog>
-             <DialogTrigger asChild>
-                <Button variant="ghost" size="icon">
-                    <QrCode />
-                </Button>
-            </DialogTrigger>
-            <DialogContent className="max-w-xs">
-                <DialogHeader className="items-center text-center">
-                 <div className="rounded-lg bg-white p-4">
-                    <QrCode className="h-40 w-40" />
-                </div>
-                <DialogTitle className="mt-4 text-2xl font-bold">
-                    Scan to Pay or Connect
-                </DialogTitle>
-                <DialogDescription>
-                    Point your camera at a QR code to quickly send money or add a new friend.
-                </DialogDescription>
-                </DialogHeader>
-                <Button className="mt-4 w-full">Open Camera</Button>
             </DialogContent>
         </Dialog>
       </SidebarHeader>
