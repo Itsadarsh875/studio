@@ -1,3 +1,4 @@
+
 "use client";
 
 import * as React from "react";
@@ -9,6 +10,7 @@ import {
   Compass,
   MessageSquare,
   Mountain,
+  QrCode,
   Users,
   Wallet,
 } from "lucide-react";
@@ -28,7 +30,15 @@ import {
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { users } from "@/lib/data";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { Logo } from "@/components/logo";
+import { Button } from "./ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "./ui/dialog";
 
 const navItems = [
   { href: "/", label: "Chats", icon: MessageSquare },
@@ -64,9 +74,7 @@ function AppSidebar() {
       collapsible="icon"
       className="hidden border-r border-sidebar-border bg-sidebar md:flex"
     >
-      <SidebarHeader>
-        <Logo />
-      </SidebarHeader>
+      <SidebarHeader className="h-16" />
       <SidebarContent className="p-2">
         <SidebarMenu>
           {navItems.map((item) => (
@@ -76,12 +84,9 @@ function AppSidebar() {
                   isActive={pathname === item.href}
                   tooltip={item.label}
                   size="lg"
-                  asChild
                 >
-                  <div>
                     <item.icon />
                     <span>{item.label}</span>
-                  </div>
                 </SidebarMenuButton>
               </Link>
             </SidebarMenuItem>
@@ -89,12 +94,32 @@ function AppSidebar() {
         </SidebarMenu>
       </SidebarContent>
       <div className="mt-auto flex justify-center p-4">
-        <Link href="/settings">
-          <Avatar className="h-10 w-10">
-            <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
-            <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
-          </Avatar>
-        </Link>
+        <Dialog>
+          <DialogTrigger asChild>
+            <Button variant="ghost" className="h-10 w-10 rounded-full p-0">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={currentUser.avatar} alt={currentUser.name} />
+                <AvatarFallback>{currentUser.name.charAt(0)}</AvatarFallback>
+              </Avatar>
+            </Button>
+          </DialogTrigger>
+          <DialogContent className="max-w-xs">
+            <DialogHeader className="items-center text-center">
+              <div className="rounded-lg bg-white p-4">
+                 <QrCode className="h-40 w-40" />
+              </div>
+              <DialogTitle className="mt-4 text-2xl font-bold">
+                {currentUser.name}
+              </DialogTitle>
+              <DialogDescription>
+                {currentUser.status}
+              </DialogDescription>
+            </DialogHeader>
+            <p className="text-center text-sm text-muted-foreground">
+              Scan this code to add me on SonicChat.
+            </p>
+          </DialogContent>
+        </Dialog>
       </div>
     </Sidebar>
   );
