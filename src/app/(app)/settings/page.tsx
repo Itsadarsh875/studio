@@ -30,8 +30,8 @@ const settingsItems = [
   {
     icon: Lock,
     title: "Privacy & Security",
-    description: "Manage data and security settings",
-    href: "#",
+    description: "Manage data, hidden chats, and security settings",
+    href: "/settings/privacy",
   },
   {
     icon: HelpCircle,

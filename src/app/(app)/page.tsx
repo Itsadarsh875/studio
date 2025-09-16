@@ -6,10 +6,12 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
 import { Lock } from "lucide-react";
+import { HiddenChats } from "@/components/chat/hidden-chats";
 
 export default function ChatsPage() {
-  const pinnedChats = chats.filter((c) => c.isPinned && !c.isArchived);
-  const recentChats = chats.filter((c) => !c.isPinned && !c.isArchived);
+  const pinnedChats = chats.filter((c) => c.isPinned && !c.isArchived && !c.isHidden);
+  const recentChats = chats.filter((c) => !c.isPinned && !c.isArchived && !c.isHidden);
+  const hiddenChats = chats.filter((c) => c.isHidden);
 
   return (
     <div className="flex h-full flex-col">
@@ -19,6 +21,11 @@ export default function ChatsPage() {
       <ScrollArea className="flex-1">
         <div className="p-4 md:p-6">
           <div className="space-y-6">
+
+            {hiddenChats.length > 0 && (
+              <HiddenChats chats={hiddenChats} />
+            )}
+
             {pinnedChats.length > 0 && (
               <div>
                 <h2 className="px-2 pb-2 text-xs font-medium text-muted-foreground">Pinned</h2>
@@ -50,7 +57,7 @@ export default function ChatsPage() {
   );
 }
 
-function ChatItem({ chat }: { chat: import("@/lib/types").Chat }) {
+export function ChatItem({ chat }: { chat: import("@/lib/types").Chat }) {
   const partner = chat.type === 'private' ? getUserById(chat.members.find(m => m !== 'user1')!) : null;
   const name = partner ? partner.name : chat.name;
   const avatarUrl = partner ? partner.avatar : chat.avatar;

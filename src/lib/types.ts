@@ -26,6 +26,7 @@ export type Chat = {
   unreadCount: number;
   isArchived: boolean;
   isPinned: boolean;
+  isHidden: boolean;
   lastMessage: string;
   lastMessageTimestamp: string;
 };
