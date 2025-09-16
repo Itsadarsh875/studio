@@ -7,7 +7,7 @@ import { chats, getUserById } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Lock, Archive, Search } from "lucide-react";
+import { Lock, Archive, Search, MessageSquarePlus } from "lucide-react";
 import { HiddenChats } from "@/components/chat/hidden-chats";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
 import { Button } from "@/components/ui/button";
@@ -21,8 +21,11 @@ export default function ChatsPage() {
 
   return (
     <div className="flex h-full flex-col">
-      <header className="flex h-16 shrink-0 items-center border-b px-6">
+      <header className="flex h-16 shrink-0 items-center justify-between border-b px-6">
         <h1 className="font-headline text-2xl font-semibold text-primary">Chats</h1>
+        <Button variant="ghost" size="icon">
+            <MessageSquarePlus className="h-6 w-6" />
+        </Button>
       </header>
 
       <div className="border-b p-4">
