@@ -1,17 +1,22 @@
+
+"use client";
+
+import { useState } from "react";
 import Link from "next/link";
 import { chats, getUserById } from "@/lib/data";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
-import { Separator } from "@/components/ui/separator";
-import { Lock } from "lucide-react";
+import { Lock, Archive } from "lucide-react";
 import { HiddenChats } from "@/components/chat/hidden-chats";
+import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
+import { Button } from "@/components/ui/button";
 
 export default function ChatsPage() {
   const pinnedChats = chats.filter((c) => c.isPinned && !c.isArchived && !c.isHidden);
   const recentChats = chats.filter((c) => !c.isPinned && !c.isArchived && !c.isHidden);
   const hiddenChats = chats.filter((c) => c.isHidden);
+  const archivedChats = chats.filter((c) => c.isArchived);
 
   return (
     <div className="flex h-full flex-col">
@@ -20,7 +25,23 @@ export default function ChatsPage() {
       </header>
       <ScrollArea className="flex-1">
         <div className="p-4 md:p-6">
-          <div className="space-y-6">
+          <div className="space-y-4">
+            
+            {archivedChats.length > 0 && (
+                <Collapsible>
+                    <CollapsibleTrigger asChild>
+                         <Button variant="ghost" className="w-full justify-start gap-2 text-muted-foreground">
+                            <Archive className="h-5 w-5" />
+                            <span className="font-medium">Archived</span>
+                         </Button>
+                    </CollapsibleTrigger>
+                    <CollapsibleContent className="space-y-2 pt-2">
+                        {archivedChats.map((chat) => (
+                            <ChatItem key={chat.id} chat={chat} />
+                        ))}
+                    </CollapsibleContent>
+                </Collapsible>
+            )}
 
             {hiddenChats.length > 0 && (
               <HiddenChats chats={hiddenChats} />
