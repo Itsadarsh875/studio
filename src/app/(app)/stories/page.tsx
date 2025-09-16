@@ -42,33 +42,28 @@ export default function StoriesPage() {
       <ScrollArea className="flex-1">
         <div className="p-4 md:p-6 space-y-6">
           
-          {/* My Story Section */}
+          {/* Stories Section */}
           <section>
-            <h2 className="text-lg font-semibold mb-2 font-headline">My Story</h2>
-            <div className="flex items-center gap-4">
-              <button className="flex flex-col items-center gap-2 text-center">
-                 <div className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center border-2 border-dashed border-muted-foreground">
-                    <Plus className="h-8 w-8 text-muted-foreground"/>
-                 </div>
-                 <span className="text-sm font-medium">Add to Story</span>
-              </button>
-            </div>
-          </section>
-
-          {/* Friends Stories Section */}
-          <section>
-            <h2 className="text-lg font-semibold mb-2 font-headline">Friends</h2>
-            <div className="space-y-3">
+            <h2 className="text-lg font-semibold mb-3 font-headline">Stories</h2>
+            <div className="flex space-x-4 overflow-x-auto pb-2 -mx-4 px-4">
+                {/* My Story */}
+                 <div className="flex flex-col items-center gap-2 text-center flex-shrink-0 w-20">
+                    <button className="w-16 h-16 rounded-full bg-secondary flex items-center justify-center border-2 border-dashed border-muted-foreground relative">
+                        <Plus className="h-8 w-8 text-muted-foreground"/>
+                    </button>
+                    <span className="text-xs font-medium truncate w-full">My Story</span>
+                </div>
+              
+              {/* Friends' Stories */}
               {friendsWithStories.map(friend => (
-                <div key={friend.id} className="flex items-center gap-4 p-2 rounded-lg hover:bg-secondary cursor-pointer">
-                  <Avatar className="h-14 w-14 border-2 border-accent">
-                    <AvatarImage src={friend.avatar} alt={friend.name} />
-                    <AvatarFallback>{friend.name.charAt(0)}</AvatarFallback>
-                  </Avatar>
-                  <div>
-                    <div className="font-semibold">{friend.name}</div>
-                    <div className="text-sm text-muted-foreground">@{friend.name.toLowerCase().replace(' ', '_')}{Math.floor(Math.random() * 100)}</div>
-                  </div>
+                <div key={friend.id} className="flex flex-col items-center gap-2 text-center cursor-pointer flex-shrink-0 w-20">
+                    <div className="relative">
+                        <Avatar className="h-16 w-16 border-2 border-accent">
+                            <AvatarImage src={friend.avatar} alt={friend.name} />
+                            <AvatarFallback>{friend.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                    </div>
+                  <span className="text-xs font-medium truncate w-full">{friend.name}</span>
                 </div>
               ))}
             </div>
