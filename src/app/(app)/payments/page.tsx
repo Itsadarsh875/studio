@@ -1,4 +1,5 @@
 
+
 "use client";
 
 import { transactions, getUserById } from "@/lib/data";
@@ -9,6 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { cn } from "@/lib/utils";
 import { format, formatDistanceToNow } from "date-fns";
+import Image from "next/image";
 
 const statusIcons = {
   completed: <ArrowUpRight className="h-5 w-5 text-green-500" />,
@@ -30,7 +32,7 @@ export default function PaymentsPage() {
     <div className="flex h-full flex-col">
       <header className="flex h-16 shrink-0 items-center justify-between border-b px-6">
         <h1 className="font-headline text-2xl font-semibold text-primary">
-          Payments
+          UPI Payments
         </h1>
         <Button variant="ghost" size="icon">
           <QrCode className="h-6 w-6" />
@@ -40,12 +42,17 @@ export default function PaymentsPage() {
         <div className="p-4 md:p-6">
           <Card className="overflow-hidden bg-gradient-to-br from-primary via-primary/90 to-primary/80 text-primary-foreground shadow-lg">
             <CardContent className="p-6">
-              <div className="text-sm uppercase tracking-wider text-primary-foreground/80">
-                Wallet Balance
-              </div>
-              <div className="text-4xl font-bold">
-                ₹{balance.toLocaleString("en-IN")}
-              </div>
+                <div className="flex justify-between items-start">
+                    <div>
+                        <div className="text-sm uppercase tracking-wider text-primary-foreground/80">
+                            UPI Wallet Balance
+                        </div>
+                        <div className="text-4xl font-bold">
+                            ₹{balance.toLocaleString("en-IN")}
+                        </div>
+                    </div>
+                     <Image src="/upi-logo.svg" alt="UPI Logo" width={60} height={20} />
+                </div>
             </CardContent>
           </Card>
         </div>
@@ -53,11 +60,11 @@ export default function PaymentsPage() {
         <div className="grid grid-cols-3 gap-2 px-4 md:px-6">
             <Button variant="secondary" className="flex-col h-auto py-3">
                 <Send className="h-6 w-6 mb-1"/>
-                <span className="text-xs font-medium">Send</span>
+                <span className="text-xs font-medium">Send Money</span>
             </Button>
             <Button variant="secondary" className="flex-col h-auto py-3">
                 <HandCoins className="h-6 w-6 mb-1"/>
-                <span className="text-xs font-medium">Request</span>
+                <span className="text-xs font-medium">Request Money</span>
             </Button>
             <Button variant="secondary" className="flex-col h-auto py-3">
                 <QrCode className="h-6 w-6 mb-1"/>
@@ -94,7 +101,10 @@ function TransactionItem({ transaction }: { transaction: Transaction }) {
             </div>
             <div className="flex-1">
                 <div className="font-semibold">{transaction.peer}</div>
-                <p className="text-sm text-muted-foreground">
+                 <p className="text-sm text-muted-foreground">
+                    {transaction.type === 'received' ? 'Received via UPI' : transaction.type === 'sent' ? 'Paid via UPI' : 'Requested via UPI'}
+                </p>
+                <p className="text-xs text-muted-foreground">
                     {formatDistanceToNow(new Date(transaction.timestamp), { addSuffix: true })}
                 </p>
             </div>
