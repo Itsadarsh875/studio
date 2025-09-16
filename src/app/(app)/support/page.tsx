@@ -16,17 +16,41 @@ type SupportMessage = {
   text: string;
 };
 
+const rootNames = ["Aarav", "Anya", "Daksh", "Kiran", "Nila", "Pranav", "Ved", "Zia"];
+const suffixes = ["Sahay", "Mitra", "Bodhi", "Disha", "Sarthi"];
+
+function generateIdentifier(length = 6) {
+  const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
+  let result = "";
+  for (let i = 0; i < length; i++) {
+    result += chars.charAt(Math.floor(Math.random() * chars.length));
+  }
+  return result;
+}
+
 export default function SupportPage() {
-  const [messages, setMessages] = useState<SupportMessage[]>([
-    {
-      sender: "ai",
-      text: "Hello! I am the SonicChat AI assistant. How can I help you today?",
-    },
-  ]);
+  const [messages, setMessages] = useState<SupportMessage[]>([]);
   const [input, setInput] = useState("");
   const [isLoading, setIsLoading] = useState(false);
+  const [aiName, setAiName] = useState("AI Support");
   const { toast } = useToast();
   const scrollAreaRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // This runs only on the client, after hydration
+    const root = rootNames[Math.floor(Math.random() * rootNames.length)];
+    const suffix = suffixes[Math.floor(Math.random() * suffixes.length)];
+    const identifier = generateIdentifier();
+    const generatedName = `${root} ${suffix} ${identifier}`;
+    setAiName(generatedName);
+
+    setMessages([
+      {
+        sender: "ai",
+        text: `Hello! My name is ${generatedName}. I am the SonicChat AI assistant. How can I help you today?`,
+      },
+    ]);
+  }, []);
 
   useEffect(() => {
     if (scrollAreaRef.current) {
@@ -80,8 +104,8 @@ export default function SupportPage() {
           </AvatarFallback>
         </Avatar>
         <div>
-            <h1 className="font-headline text-xl font-semibold text-primary">
-            AI Support
+            <h1 className="font-headline text-xl font-semibold text-primary truncate" title={aiName}>
+            {aiName}
             </h1>
             <p className="text-xs text-teal-500">Online</p>
         </div>
